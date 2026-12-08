@@ -1,0 +1,17 @@
+[
+  {"id": "qb-001", "language": "Python", "topic": "list comprehensions", "concept_note": "Syntax [expr for item in iterable if cond]; equivalent to a for-loop building a list, but evaluates lazily-looking yet is eager."},
+  {"id": "qb-002", "language": "Python", "topic": "generators/iterators", "concept_note": "`yield` pauses and resumes function state; generators are lazily evaluated and consumed once, unlike lists."},
+  {"id": "qb-003", "language": "Python", "topic": "decorators", "concept_note": "A decorator is a function taking a function and returning a wrapped function; `@decorator` is sugar for `f = decorator(f)`."},
+  {"id": "qb-004", "language": "Python", "topic": "dictionaries", "concept_note": "Keys must be hashable; Python 3.7+ dicts preserve insertion order; average O(1) get/set."},
+  {"id": "qb-005", "language": "Java", "topic": "exceptions (try/catch)", "concept_note": "Checked exceptions must be declared or caught; finally always runs; try-with-resources auto-closes resources."},
+  {"id": "qb-006", "language": "Java", "topic": "collections (List/Map/Set)", "concept_note": "ArrayList is backed by a resizable array (O(1) amortized append); HashMap gives O(1) average get/put; TreeMap keeps sorted keys at O(log n)."},
+  {"id": "qb-007", "language": "Java", "topic": "interfaces", "concept_note": "An interface defines a contract of method signatures; a class implements it and provides the bodies; supports multiple interface implementation unlike single class inheritance."},
+  {"id": "qb-008", "language": "C", "topic": "pointers", "concept_note": "A pointer holds a memory address; `*p` dereferences, `&x` takes an address; pointer arithmetic moves by sizeof(type)."},
+  {"id": "qb-009", "language": "C", "topic": "memory allocation (malloc/free)", "concept_note": "malloc returns uninitialized heap memory (or NULL on failure); every malloc should be matched with exactly one free."},
+  {"id": "qb-010", "language": "C", "topic": "structs", "concept_note": "A struct groups related fields under one type; members are accessed with `.` on a struct value or `->` on a pointer to one."},
+  {"id": "qb-011", "language": "C++", "topic": "STL containers", "concept_note": "vector (dynamic array), map/unordered_map (ordered/hash key-value), set/unordered_set - pick based on ordering needs and lookup complexity."},
+  {"id": "qb-012", "language": "C++", "topic": "inheritance", "concept_note": "`class Derived : public Base` inherits public/protected members; virtual functions enable runtime polymorphism via dynamic dispatch."},
+  {"id": "qb-013", "language": "generic", "topic": "recursion", "concept_note": "Needs a base case and a step that shrinks toward it; each call adds a stack frame, so unbounded recursion causes a stack overflow."},
+  {"id": "qb-014", "language": "generic", "topic": "loops", "concept_note": "for-loops suit a known iteration count; while-loops suit an unknown/condition-based count; infinite loops need an explicit break condition."},
+  {"id": "qb-015", "language": "generic", "topic": "error handling", "concept_note": "Catch specific exception types rather than a bare catch-all; handle errors at the level that can meaningfully recover from them."}
+]

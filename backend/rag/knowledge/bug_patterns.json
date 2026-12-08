@@ -1,0 +1,114 @@
+[
+  {
+    "id": "bp-001",
+    "language": "Python",
+    "bug_type": "off-by-one",
+    "symptom": "IndexError, or a loop that misses the last element / reads one past the end.",
+    "typical_cause": "Using range(len(x)) but indexing x[i+1], or using <= instead of < against len().",
+    "fix_strategy": "Re-derive the loop bound from the actual valid index range; prefer enumerate()/zip() over manual index arithmetic where possible."
+  },
+  {
+    "id": "bp-002",
+    "language": "Python",
+    "bug_type": "mutable-default-argument",
+    "symptom": "A function's 'fresh' list/dict argument accumulates values across unrelated calls.",
+    "typical_cause": "def f(x, cache=[]): - the default object is created once at function definition time, not per call.",
+    "fix_strategy": "Use `cache=None` and `if cache is None: cache = []` inside the function body."
+  },
+  {
+    "id": "bp-003",
+    "language": "Python",
+    "bug_type": "late-binding-closure",
+    "symptom": "A list of closures/lambdas created in a loop all reference the loop variable's final value.",
+    "typical_cause": "`funcs = [lambda: i for i in range(5)]` - `i` is looked up at call time, not capture time.",
+    "fix_strategy": "Bind the value as a default argument: `lambda i=i: ...`, or use functools.partial."
+  },
+  {
+    "id": "bp-004",
+    "language": "Java",
+    "bug_type": "null-pointer",
+    "symptom": "NullPointerException on a method call or field access.",
+    "typical_cause": "Calling a method on an object that was never initialized, or that a prior branch left null (e.g. a map .get() that returned null).",
+    "fix_strategy": "Add a null check before use, initialize fields in the constructor, or use Optional for values that may legitimately be absent."
+  },
+  {
+    "id": "bp-005",
+    "language": "Java",
+    "bug_type": "integer-division",
+    "symptom": "A ratio/average computation silently truncates to 0 or an unexpectedly rounded integer.",
+    "typical_cause": "Dividing two int variables (e.g. `sum / count`) performs integer division before any assignment to a double.",
+    "fix_strategy": "Cast one operand to double/float before dividing: `(double) sum / count`."
+  },
+  {
+    "id": "bp-006",
+    "language": "C",
+    "bug_type": "buffer-overflow",
+    "symptom": "Segfault, corrupted memory, or output containing garbage characters.",
+    "typical_cause": "Writing past the end of a fixed-size array/string buffer, e.g. forgetting the null terminator's extra byte, or an off-by-one in a copy loop.",
+    "fix_strategy": "Size buffers for the worst case plus the null terminator; prefer snprintf/strncpy with explicit size limits over strcpy/sprintf."
+  },
+  {
+    "id": "bp-007",
+    "language": "C",
+    "bug_type": "uninitialized-memory",
+    "symptom": "Non-deterministic output that changes between runs, or a value that's 'sometimes' correct.",
+    "typical_cause": "Reading a local variable or malloc'd block before writing to it.",
+    "fix_strategy": "Initialize variables at declaration; use calloc instead of malloc when zeroed memory is required."
+  },
+  {
+    "id": "bp-008",
+    "language": "C",
+    "bug_type": "dangling-pointer",
+    "symptom": "Crash or corrupted data after a free(), sometimes only under certain allocation patterns.",
+    "typical_cause": "Using a pointer after free(), or returning the address of a local (stack) variable from a function.",
+    "fix_strategy": "Set pointers to NULL immediately after free(); never return &local_var - return heap-allocated memory or take an out-parameter instead."
+  },
+  {
+    "id": "bp-009",
+    "language": "C++",
+    "bug_type": "iterator-invalidation",
+    "symptom": "Crash, infinite loop, or skipped elements while modifying a container during iteration.",
+    "typical_cause": "Erasing from a vector/map while iterating with a for-range loop, invalidating the iterator being used.",
+    "fix_strategy": "Use the iterator returned by erase() to continue (`it = v.erase(it)`), or collect indices to remove and erase after the loop."
+  },
+  {
+    "id": "bp-010",
+    "language": "C++",
+    "bug_type": "slicing",
+    "symptom": "A derived class's overridden behavior/fields are lost when passed or stored by value.",
+    "typical_cause": "Storing/passing a derived object into a base-class value (not a reference or pointer), which slices off the derived part.",
+    "fix_strategy": "Use references, pointers, or smart pointers (unique_ptr/shared_ptr<Base>) for polymorphic types instead of storing by value."
+  },
+  {
+    "id": "bp-011",
+    "language": "generic",
+    "bug_type": "infinite-loop",
+    "symptom": "Program hangs / never terminates.",
+    "typical_cause": "Loop condition variable never updated on some code path, or update happens on the wrong branch of an if/else inside the loop.",
+    "fix_strategy": "Trace every code path through the loop body and confirm the loop variable moves toward the terminating condition on all of them."
+  },
+  {
+    "id": "bp-012",
+    "language": "generic",
+    "bug_type": "wrong-comparison-operator",
+    "symptom": "Logic works for most inputs but fails on a boundary value.",
+    "typical_cause": "Using < where <= (or vice versa) was needed, especially in binary search bounds or loop conditions.",
+    "fix_strategy": "Write out the boundary case explicitly (smallest/largest valid input) and step through the comparison by hand."
+  },
+  {
+    "id": "bp-013",
+    "language": "generic",
+    "bug_type": "shared-mutable-state",
+    "symptom": "Recursive or iterative function returns correct-looking partial results but the final aggregate is wrong.",
+    "typical_cause": "Reusing/mutating the same list or object across recursive calls or loop iterations instead of copying it.",
+    "fix_strategy": "Copy the collection before mutating it in each branch, or make the mutation-and-undo (backtracking) symmetric."
+  },
+  {
+    "id": "bp-014",
+    "language": "generic",
+    "bug_type": "type-coercion",
+    "symptom": "Comparison or concatenation produces unexpected results (e.g. '10' < '9' is true, or 5 + '5' errors or concatenates).",
+    "typical_cause": "Mixing strings and numbers without explicit conversion, relying on implicit coercion rules that differ from what was intended.",
+    "fix_strategy": "Explicitly convert types at the boundary (int()/str()/parseInt) rather than relying on implicit coercion."
+  }
+]

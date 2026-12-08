@@ -1,0 +1,14 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+bcrypt==4.2.0
+python-jose[cryptography]==3.3.0
+httpx==0.27.2
+python-multipart==0.0.9
+
+# --- Multi-Agent + RAG layer ---
+numpy==1.26.4
+# Optional: pip install faiss-cpu for a real ANN index instead of the
+# built-in numpy brute-force cosine search (fine for this knowledge base's
+# size either way - see backend/rag/vector_store.py).
+# faiss-cpu==1.8.0

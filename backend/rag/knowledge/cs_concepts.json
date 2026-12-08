@@ -1,0 +1,80 @@
+[
+  {
+    "id": "cc-001",
+    "topic": "time-complexity",
+    "concept": "Nested loops over the same input",
+    "explanation": "Two nested loops each iterating over n items independently (not shrinking) multiply to O(n^2). A loop nested inside another where the inner bound shrinks (like i from 0 to n, j from 0 to i) is still O(n^2) overall (sum of 1..n is ~n^2/2)."
+  },
+  {
+    "id": "cc-002",
+    "topic": "time-complexity",
+    "concept": "Halving the input each step",
+    "explanation": "Any loop or recursion that divides the problem size by a constant factor each step (binary search, balanced tree descent) runs in O(log n), since it takes log2(n) halvings to reach size 1."
+  },
+  {
+    "id": "cc-003",
+    "topic": "time-complexity",
+    "concept": "Divide and conquer with linear merge",
+    "explanation": "Splitting into two halves recursively and doing O(n) work to combine results (like merge sort) gives O(n log n) overall via the recurrence T(n) = 2T(n/2) + O(n)."
+  },
+  {
+    "id": "cc-004",
+    "topic": "time-complexity",
+    "concept": "Exponential branching recursion",
+    "explanation": "Recursion that branches into 2+ calls per level without memoization (naive Fibonacci, brute-force subset generation) is O(2^n) or worse, since the call tree grows exponentially with depth."
+  },
+  {
+    "id": "cc-005",
+    "topic": "space-complexity",
+    "concept": "Recursion stack depth",
+    "explanation": "Recursive calls consume O(depth) stack space even if no extra data structure is allocated. Deep unbalanced recursion (e.g. on a skewed tree) can be O(n) space even though the algorithm 'feels' like O(1) extra space."
+  },
+  {
+    "id": "cc-006",
+    "topic": "space-complexity",
+    "concept": "In-place vs auxiliary structures",
+    "explanation": "An algorithm is O(1) extra space only if it doesn't allocate a new structure proportional to input size - creating a copy of the array, a hash map keyed by input elements, or a new list of results generally makes it O(n) space."
+  },
+  {
+    "id": "cc-007",
+    "topic": "control-flow",
+    "concept": "Short-circuit evaluation",
+    "explanation": "`&&`/`and` and `||`/`or` stop evaluating as soon as the result is determined - this is often used deliberately to guard an unsafe operation, e.g. `if x != null && x.value > 0`."
+  },
+  {
+    "id": "cc-008",
+    "topic": "control-flow",
+    "concept": "Recursion base case and inductive step",
+    "explanation": "Every correct recursive function needs a base case that stops recursion (handling the smallest input directly) and an inductive step that reduces the problem toward that base case."
+  },
+  {
+    "id": "cc-009",
+    "topic": "data-structures",
+    "concept": "Hash map amortized O(1) lookup",
+    "explanation": "Hash maps give average O(1) get/put by hashing the key to a bucket; worst case is O(n) under heavy collisions, but well-distributed hashes make this rare in practice."
+  },
+  {
+    "id": "cc-010",
+    "topic": "data-structures",
+    "concept": "Array vs linked list tradeoffs",
+    "explanation": "Arrays give O(1) random access but O(n) insertion/deletion in the middle (shifting elements); linked lists give O(1) insertion/deletion given a node reference but O(n) access by index."
+  },
+  {
+    "id": "cc-011",
+    "topic": "oop",
+    "concept": "Polymorphism via method overriding",
+    "explanation": "A subclass overriding a base class method lets the same call site invoke different behavior depending on the runtime type of the object - the decision happens via a vtable/dynamic dispatch, not the compile-time declared type."
+  },
+  {
+    "id": "cc-012",
+    "topic": "memory",
+    "concept": "Stack vs heap allocation",
+    "explanation": "Local variables of known fixed size live on the stack and are freed automatically when their scope ends; dynamically-sized or explicitly allocated data (malloc/new) lives on the heap and must be freed explicitly (in non-GC languages) or is reclaimed by a garbage collector."
+  },
+  {
+    "id": "cc-013",
+    "topic": "concurrency",
+    "concept": "Race condition",
+    "explanation": "Two threads reading and writing shared state without synchronization can interleave in a way that produces a result depending on timing, rather than the intended logic - fixed with locks, atomics, or immutable/thread-local data."
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "cp-001",
+    "topic": "arrays",
+    "pattern": "two-pointer",
+    "title": "Two Sum family",
+    "statement": "Given an array and a target, find indices/pairs summing to target.",
+    "approach": "Sort or hash-map values to index; walk from both ends or use a single pass hash map for O(n) lookup instead of nested loops.",
+    "complexity": "O(n) time with a hash map, O(n) space; O(n log n) time / O(1) extra space with sort + two pointers.",
+    "pitfalls": "Using the same element twice; forgetting to handle duplicate values distinctly by index."
+  },
+  {
+    "id": "cp-002",
+    "topic": "arrays",
+    "pattern": "sliding-window",
+    "title": "Longest/shortest subarray meeting a condition",
+    "statement": "Find the longest or shortest contiguous subarray satisfying a sum/count condition.",
+    "approach": "Maintain a window with two pointers; expand the right edge, shrink the left edge while the condition is violated, track the best window seen.",
+    "complexity": "O(n) time, O(1) extra space (O(k) if tracking frequency counts).",
+    "pitfalls": "Off-by-one when computing window length; not shrinking the window correctly, causing O(n^2) behavior."
+  },
+  {
+    "id": "cp-003",
+    "topic": "strings",
+    "pattern": "sliding-window+hashmap",
+    "title": "Longest substring without repeating characters",
+    "statement": "Find the longest substring that does not repeat any character.",
+    "approach": "Sliding window with a hash map of last-seen index; when a repeat is found within the window, jump the left pointer past the previous occurrence.",
+    "complexity": "O(n) time, O(min(n, charset)) space.",
+    "pitfalls": "Moving the left pointer backwards when the repeated char's last index is before the current window start."
+  },
+  {
+    "id": "cp-004",
+    "topic": "recursion",
+    "pattern": "backtracking",
+    "title": "Generate combinations/permutations/subsets",
+    "statement": "Enumerate all combinations, permutations, or subsets satisfying constraints.",
+    "approach": "DFS building a partial solution; at each step try each valid choice, recurse, then undo the choice (backtrack). Prune early when constraints are already violated.",
+    "complexity": "Exponential in the worst case (bounded by number of valid solutions); pruning matters more than asymptotic notation here.",
+    "pitfalls": "Forgetting to backtrack (mutating a shared list without removing the last element); not deduplicating when input has duplicates."
+  },
+  {
+    "id": "cp-005",
+    "topic": "dynamic-programming",
+    "pattern": "1d-dp",
+    "title": "Linear DP (climbing stairs, house robber, coin change style)",
+    "statement": "Optimize a value over a sequence where each state depends on a small number of prior states.",
+    "approach": "Define dp[i] in terms of dp[i-1], dp[i-2], etc. Fill iteratively bottom-up; often collapsible to O(1) extra space by keeping only the last few states.",
+    "complexity": "O(n) time, O(n) space naively, O(1) space with rolling variables.",
+    "pitfalls": "Wrong base cases; off-by-one indexing between the problem's 1-indexed description and a 0-indexed array."
+  },
+  {
+    "id": "cp-006",
+    "topic": "dynamic-programming",
+    "pattern": "2d-dp",
+    "title": "Grid / two-sequence DP (edit distance, LCS, unique paths)",
+    "statement": "Optimize over two sequences or a 2D grid where dp[i][j] depends on neighbors.",
+    "approach": "Build a 2D table where dp[i][j] combines dp[i-1][j], dp[i][j-1], dp[i-1][j-1] depending on the recurrence; initialize the first row/column as base cases.",
+    "complexity": "O(n*m) time and space, often reducible to O(min(n,m)) space with a rolling row.",
+    "pitfalls": "Mixing up which sequence indexes rows vs columns; not handling empty-string/empty-grid base cases."
+  },
+  {
+    "id": "cp-007",
+    "topic": "trees",
+    "pattern": "dfs-recursion",
+    "title": "Binary tree traversal / property checks",
+    "statement": "Compute a property of a tree (depth, balance, path sum, LCA) via traversal.",
+    "approach": "Recursive DFS returning the needed info from each subtree (e.g. (height, isBalanced) as a tuple) so the parent can combine children's results in O(1) per node.",
+    "complexity": "O(n) time, O(h) recursion stack space where h is tree height.",
+    "pitfalls": "Doing redundant work by recomputing height separately from balance-checking, turning O(n) into O(n^2)."
+  },
+  {
+    "id": "cp-008",
+    "topic": "trees",
+    "pattern": "bfs-level-order",
+    "title": "Level-order traversal / shortest path on unweighted graph or tree",
+    "statement": "Process nodes level by level, or find shortest number of hops.",
+    "approach": "Queue-based BFS; process all nodes currently in the queue as one level before enqueueing their children.",
+    "complexity": "O(n) time and space.",
+    "pitfalls": "Not capturing the level size before the inner loop starts mutating the queue."
+  },
+  {
+    "id": "cp-009",
+    "topic": "graphs",
+    "pattern": "graph-traversal",
+    "title": "Connected components / cycle detection / shortest path",
+    "statement": "Explore a graph to find components, detect cycles, or find shortest paths.",
+    "approach": "BFS/DFS with a visited set; for weighted shortest paths use Dijkstra with a min-heap; for cycle detection in directed graphs track a 'currently in recursion stack' state distinct from 'visited'.",
+    "complexity": "O(V+E) for BFS/DFS, O((V+E) log V) for Dijkstra with a binary heap.",
+    "pitfalls": "Conflating 'visited overall' with 'visited on current path' when detecting cycles in directed graphs."
+  },
+  {
+    "id": "cp-010",
+    "topic": "linked-lists",
+    "pattern": "fast-slow-pointer",
+    "title": "Cycle detection / middle node / nth-from-end",
+    "statement": "Detect cycles or find a position in a linked list without a second pass.",
+    "approach": "Two pointers moving at different speeds (Floyd's tortoise and hare) or one pointer offset by n steps ahead of the other.",
+    "complexity": "O(n) time, O(1) space.",
+    "pitfalls": "Not null-checking `fast.next` before `fast.next.next`, causing a crash on odd-length lists."
+  },
+  {
+    "id": "cp-011",
+    "topic": "hashing",
+    "pattern": "frequency-map",
+    "title": "Anagram / grouping / duplicate-detection problems",
+    "statement": "Group or compare items based on character/element frequency.",
+    "approach": "Build a frequency map (or sorted-string canonical key) per item; use it as a hash key to group or compare in O(1) average.",
+    "complexity": "O(n*k) time where k is average item length, O(n*k) space.",
+    "pitfalls": "Using an unstable canonical key (e.g. relying on dict iteration order) instead of a sorted tuple or fixed-size count array."
+  },
+  {
+    "id": "cp-012",
+    "topic": "arrays",
+    "pattern": "prefix-sum",
+    "title": "Range sum queries / subarray sum equals K",
+    "statement": "Answer sum queries over ranges efficiently, or count subarrays matching a target sum.",
+    "approach": "Precompute prefix sums; range[i..j] = prefix[j] - prefix[i-1]. For 'count subarrays summing to K', store prefix-sum frequencies in a hash map while scanning.",
+    "complexity": "O(n) preprocessing, O(1) per query; O(n) total for the subarray-count variant.",
+    "pitfalls": "Off-by-one in prefix array indexing; forgetting to seed the hash map with prefix-sum 0 count 1."
+  }
+]
